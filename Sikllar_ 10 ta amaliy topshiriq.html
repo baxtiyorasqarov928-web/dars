@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Sikllar: 10 ta amaliy topshiriq</title>
+<meta name="claude:search" content="Dasturlashdagi sikllar (for, while, do while) va if bo’yicha 10 ta ishlaydigan topshiriq. Har bir topshiriqda son kiritib, natijani ko’rish va kodni ochib o’qish mumkin. Katakli daftar uslubidagi o’quv sahifa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--ink:#17214a;--mut:#5b648a;--card:#fff;--line:#d5daf0;--hl:#ffe45c;--ok:#0d8a5a;--bad:#c2323f;--code:#10183a;--codet:#dfe5ff;--grid:#e6e9f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1430;--ink:#e8ecff;--mut:#9aa4d6;--card:#171d42;--line:#2c3566;--hl:#ffe45c;--ok:#4fd6a0;--bad:#ff7d88;--code:#0a0e24;--grid:#161c3f}}
+:root[data-theme="dark"]{--bg:#0f1430;--ink:#e8ecff;--mut:#9aa4d6;--card:#171d42;--line:#2c3566;--ok:#4fd6a0;--bad:#ff7d88;--code:#0a0e24;--grid:#161c3f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+h1{font:800 clamp(30px,8vw,46px)/1.05 "Trebuchet MS",Verdana,sans-serif;margin:18px 0 8px;letter-spacing:-.02em}
+h1 span{background:var(--hl);color:#17214a;padding:0 .15em}
+.lead{color:var(--mut);margin:0 0 18px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+nav a{font:600 14px "Trebuchet MS",sans-serif;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:8px;min-width:38px;text-align:center;padding:5px 8px;background:var(--card)}
+nav a:hover,nav a:focus-visible{background:var(--hl);color:#17214a;outline:none}
+article{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px;margin-bottom:18px;box-shadow:5px 5px 0 var(--ink)}
+article h2{font:700 18px/1.35 "Trebuchet MS",sans-serif;margin:0 0 6px}
+.n{display:inline-grid;place-items:center;background:var(--ink);color:var(--bg);width:30px;height:30px;border-radius:50%;margin-right:8px;font-size:15px}
+.tag{display:inline-block;font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--hl);color:#17214a;border-radius:6px;padding:1px 8px;margin:2px 4px 8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input{font:16px ui-monospace,Menlo,Consolas,monospace;padding:9px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:150px;max-width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+button{font:700 15px "Trebuchet MS",sans-serif;padding:9px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.g{background:transparent;color:var(--ink)}
+button:active{transform:translateY(1px)}
+.out{min-height:44px;background:var(--bg);border:2px dashed var(--line);border-radius:8px;padding:10px 12px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;word-break:break-word;overflow-wrap:anywhere}
+.out b{color:var(--ok)}.out .e{color:var(--bad)}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:0 7px;margin:2px 3px 2px 0;background:var(--card)}
+details{margin-top:10px}
+summary{cursor:pointer;font:600 14px "Trebuchet MS",sans-serif;color:var(--mut)}
+pre{background:var(--code);color:var(--codet);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;max-width:100%}
+.theme{float:right;margin-top:14px}
+footer{text-align:center;color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.out{transition:border-color .2s}.out.on{border-color:var(--ok)}}
+</style>
+</head>
+<body>
+<main>
+<button class="g theme" id="th" aria-label="Rejimni almashtirish">Tun/Kun</button>
+<h1>Sikllar bo‘yicha <span>10 ta</span> topshiriq</h1>
+<p class="lead">Har bir topshiriq ishlaydi: son kiriting, «Ishga tushirish» tugmasini bosing. «Kodni ko‘rish» orqali siklning o‘zini o‘qing.</p>
+<nav id="nav"></nav>
+<div id="list"></div>
+<footer>for · while · do while · if</footer>
+</main>
+<script>
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const chips=a=>a.map(x=>`<span class="chip">${x}</span>`).join('');
+const num=v=>{v=String(v).trim().replace(',','.');return v===''||isNaN(v)?null:Number(v)};
+const bad=m=>`<span class="e">${m}</span>`;
+
+/* ---- Oddiy (bir martalik) topshiriqlar: run(inputs) -> html ---- */
+function t1(){let a=[];for(let i=1;i<=10;i++){a.push(i);}return chips(a);}
+function t2(N){N=Math.trunc(N);if(!(N>=1))return bad('N 1 dan katta yoki teng butun son bo‘lsin.');let s=0,i=1;while(i<=N){s+=i;i++;}return `1 + 2 + ... + ${N} = <b>${s}</b>`;}
+function t3(n){n=Math.trunc(n);if(n<0)return bad('Manfiy sonning faktoriali yo‘q.');if(n>170)return bad('n ≤ 170 kiriting.');let f=1n;for(let i=2n;i<=BigInt(n);i++){f*=i;}return `${n}! = <b>${f}</b>`;}
+function t5(n){let x=Math.abs(Math.trunc(n)),s=0,orig=x;while(x>0){s+=x%10;x=Math.floor(x/10);}return `${orig} → raqamlar yig‘indisi: <b>${s}</b>`;}
+function t6(){let a=[];for(let i=1;i<=50;i++){if(i%2===0){a.push(i);}}return `Juft sonlar (${a.length} ta):<br>`+chips(a);}
+function t7(){let b=[],c3=[],c5=[];for(let i=1;i<=100;i++){if(i%3===0&&i%5===0){b.push(i);}if(i%3===0)c3.push(i);if(i%5===0)c5.push(i);}
+ return `3 ga ham, 5 ga ham bo‘linadigan: <b>${b.length} ta</b><br>${chips(b)}<br><small>(Solishtirish: faqat 3 ga — ${c3.length} ta, faqat 5 ga — ${c5.length} ta)</small>`;}
+function t9(n){n=Math.trunc(n);if(n<2)return `${n} — tub son emas (tub sonlar 2 dan boshlanadi).`;let tub=true,d=null;for(let i=2;i*i<=n;i++){if(n%i===0){tub=false;d=i;break;}}return tub?`${n} — <b>tub son</b> ✔`:`${n} — tub son emas (${d} ga bo‘linadi).`;}
+function t10(){let a=[],s=0;for(let n=2;n<=100;n++){let tub=true;for(let i=2;i*i<=n;i++){if(n%i===0){tub=false;break;}}if(tub){a.push(n);s+=n;}}return `Tub sonlar (${a.length} ta):<br>${chips(a)}<br>Yig‘indisi: <b>${s}</b>`;}
+
+/* ---- Holatli (interaktiv) topshiriqlar ---- */
+const st={4:{tries:[]},8:{p:0,m:0,all:[],done:false}};
+function t4(v){const S=st[4];if(S.done)return null;
+ S.tries.push(v);/* do { ... } while (son <= 0) — kamida bir marta so‘raladi */
+ if(v>0){S.done=true;return `Urinishlar: ${chips(S.tries)}<br><b>Musbat son qabul qilindi: ${v}</b> — sikl tugadi.`;}
+ return `Urinishlar: ${chips(S.tries)}<br>${bad(v+' musbat emas — yana kiriting.')}`;}
+function t8(v){const S=st[8];if(S.done)return null;
+ if(v===0){S.done=true;return `Kiritish tugadi (0 kiritildi).<br>Musbat: <b>${S.p}</b> ta, manfiy: <b>${S.m}</b> ta.<br>Sonlar: ${chips(S.all)||'—'}`;}
+ S.all.push(v);if(v>0)S.p++;else S.m++;
+ return `Sonlar: ${chips(S.all)}<br>Musbat: <b>${S.p}</b>, manfiy: <b>${S.m}</b> — 0 kiriting, to‘xtaydi.`;}
+
+const CODE4=`let son;
+do {
+  son = Number(prompt("Musbat son kiriting:"));
+} while (son <= 0);
+console.log("Qabul qilindi:", son);`;
+const CODE8=`let son, musbat = 0, manfiy = 0;
+do {
+  son = Number(prompt("Son kiriting (0 — tugatish):"));
+  if (son > 0) musbat++;
+  else if (son < 0) manfiy++;
+} while (son !== 0);
+console.log(musbat, manfiy);`;
+
+const T=[
+ {t:'1 dan 10 gacha bo‘lgan sonlarni <code>for</code> yordamida ekranga chiqaring.',g:['for'],f:t1},
+ {t:'1 dan N gacha bo‘lgan sonlar yig‘indisini <code>while</code> yordamida hisoblang (N ni foydalanuvchi kiritadi).',g:['while'],i:'N',f:t2,d:'100'},
+ {t:'Foydalanuvchi kiritgan sonning faktorialini <code>for</code> yordamida toping (masalan, 5! = 120).',g:['for'],i:'son',f:t3,d:'5'},
+ {t:'Foydalanuvchi musbat son kiritmaguncha qayta-qayta so‘rab turadigan dastur yozing (<code>do while</code>).',g:['do while'],i:'son',f:t4,s:4,code:CODE4,btn:'Kiritish',reset:1},
+ {t:'Kiritilgan sonning raqamlari yig‘indisini <code>while</code> yordamida toping (masalan, 1234 → 10).',g:['while'],i:'son',f:t5,d:'1234'},
+ {t:'1 dan 50 gacha bo‘lgan sonlar ichidan faqat juft sonlarni chiqaring.',g:['for','if'],f:t6},
+ {t:'1 dan 100 gacha sonlar ichida 3 ga ham, 5 ga ham bo‘linadiganlarini toping va nechta ekanini sanang.',g:['for','if'],f:t7},
+ {t:'Foydalanuvchi 0 kiritmaguncha sonlar kiritadi. Dastur nechta musbat va nechta manfiy son kiritilganini hisoblasin.',g:['do while','if'],i:'son',f:t8,s:8,code:CODE8,btn:'Kiritish',reset:1},
+ {t:'Kiritilgan sonning tub son ekanligini aniqlang.',g:['while','for','if'],i:'son',f:t9,d:'97'},
+ {t:'1 dan 100 gacha bo‘lgan barcha tub sonlarni chiqaring va ularning yig‘indisini toping (ichma-ich <code>for</code> + <code>if</code>).',g:['for','if'],f:t10}
+];
+
+const nav=document.getElementById('nav'),list=document.getElementById('list');
+T.forEach((x,k)=>{const n=k+1;
+ nav.insertAdjacentHTML('beforeend',`<a href="#t${n}">${n}</a>`);
+ const code=x.code||x.f.toString();
+ list.insertAdjacentHTML('beforeend',`<article id="t${n}"><h2><span class="n">${n}</span>${x.t}</h2>
+ <div>${x.g.map(g=>`<span class="tag">${g}</span>`).join('')}</div>
+ <div class="row">${x.i?`<input id="i${n}" inputmode="decimal" placeholder="${x.i}" value="${x.d||''}" aria-label="${x.i}">`:''}
+ <button id="b${n}">${x.btn||'Ishga tushirish'}</button>${x.reset?`<button class="g" id="r${n}">Boshidan</button>`:''}</div>
+ <div class="out" id="o${n}" aria-live="polite">Natija shu yerda chiqadi.</div>
+ <details><summary>Kodni ko‘rish (JavaScript)</summary><pre>${esc(code)}</pre></details></article>`);
+ const out=document.getElementById('o'+n),inp=document.getElementById('i'+n);
+ const run=()=>{let r;
+  if(x.i){const v=num(inp.value);if(v===null){out.innerHTML=bad('Avval to‘g‘ri son kiriting.');return}r=x.f(v);}
+  else r=x.f();
+  if(r===null){out.innerHTML+='<br><small>Sikl tugagan. «Boshidan» ni bosing.</small>';return}
+  out.innerHTML=r;out.classList.add('on');
+  if(x.s)inp.value='';inp.focus&&x.i&&x.s&&inp.focus();};
+ document.getElementById('b'+n).onclick=run;
+ if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+ const rb=document.getElementById('r'+n);
+ if(rb)rb.onclick=()=>{if(n===4)st[4]={tries:[]};else st[8]={p:0,m:0,all:[],done:false};out.textContent='Natija shu yerda chiqadi.';out.classList.remove('on');inp.value='';inp.focus();};
+});
+nav.insertAdjacentHTML('beforeend','<a href="#kodlar" style="background:var(--hl);color:#17214a">Kodlar</a>');
+list.insertAdjacentHTML('afterend',`<section id="kodlar"><h2 style="font:800 28px 'Trebuchet MS',sans-serif;margin:30px 0 6px">Kodlar</h2><p class="lead">1 dan 10 gacha barcha masalalarning kodi. Har birini alohida yoki hammasini birdan nusxalash mumkin.</p><button id="cpall">Hammasini nusxalash</button><div id="kl"></div></section>`);
+const kl=document.getElementById('kl');
+const srcs=T.map(x=>x.code||x.f.toString());
+T.forEach((x,k)=>{kl.insertAdjacentHTML('beforeend',`<article><h2><span class="n">${k+1}</span>${x.g.map(g=>`<span class="tag">${g}</span>`).join('')}</h2><p style="margin:0 0 6px">${x.t}</p><pre>${esc(srcs[k])}</pre><div class="row"><button class="g" data-c="${k}">Nusxalash</button></div></article>`)});
+const cp=(txt,b)=>{const ok=()=>{const o=b.textContent;b.textContent='Nusxalandi ✔';setTimeout(()=>b.textContent=o,1500)};try{navigator.clipboard.writeText(txt).then(ok,()=>{b.textContent='Kodni belgilab nusxalang'})}catch(e){b.textContent='Kodni belgilab nusxalang'}};
+kl.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)cp(srcs[b.dataset.c],b)});
+document.getElementById('cpall').onclick=e=>cp(srcs.map((s,k)=>'// '+(k+1)+'-masala\n'+s).join('\n\n'),e.target);
+document.getElementById('th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f1430';r.setAttribute('data-theme',d?'light':'dark')};
+</script>
+</body>
+</html>
